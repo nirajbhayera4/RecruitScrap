@@ -7,16 +7,17 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 
-GITHUB_API_URL = "https://api.github.com"
+GITHUB_API_URL = "https://api.github.com" #base URL
 
-def get_headers():
+def get_headers(): # this function creates the HTTP headers that we send along with our API request 
     token=os.getenv("GITHUB_API_TOKEN")
     
     headers={
-        "Accept":"application/vnd.github.v4+json",
+        "Accept":"application/vnd.github.+json",
     }
     if token and token!="your_github_token_here":
-        headers["Authorization"]=f"Bearer {token}"
+        headers["Authorization"]=f"Bearer {token}" # this tells that our request is authenticated 
+        
     return headers
 
 
@@ -25,7 +26,7 @@ def search_github_users(skill,location=None):
     
     if location:
         query+=f" location:{location}"
-    url=f"{GITHUB_API_URL}/search/users"
+    url=f"{GITHUB_API_URL}/search/users" # responsible for searching the URL
     
     params={
         "q":query,

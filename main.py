@@ -9,10 +9,13 @@ from preprocessing.data_cleaning import(
     remove_duplicates
 )
 
+skill=input("Enter the required skill :")
+location=input("Enter the required location :")
+
 try:
     users=search_github_users(
-        skill="python",
-        location="india"
+        skill=skill,
+        location=location
     )
     print(f"Found {len(users)} Github profiles \n")
     

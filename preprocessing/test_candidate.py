@@ -1,10 +1,13 @@
-from preprocessing.data_cleaning import handle_missing_values, remove_whitespace
+from preprocessing.data_cleaning import (handle_missing_values, remove_whitespace, remove_duplicates
+)
+candidate = [
+    
+    {"username": "john123", "name": "John"},
+    {"username": "alex456", "name": "Alex"},
+    {"username": "john123", "name": "John"}
+]
 
-candidate = {
-     "username": "john123",
-     "name": None,
-     "bio": "",
-     "location": "India",
-     "email": None
-}
-print(handle_missing_values(remove_whitespace(candidate)))
+
+
+print(remove_duplicates(candidate))
+

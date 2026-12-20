@@ -11,6 +11,7 @@ try:
     print(f"Found {len(users)} Github profiles \n")
     
     for user in users:
+        #for multiple github profiles 
         profile=get_github_user_details(user.get("login"))
         print(profile)
         print("-"*50)
